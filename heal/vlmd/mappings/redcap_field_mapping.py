@@ -365,7 +365,7 @@ def map_slider(field: dict) -> dict:
     max_value = None
 
     # Check for any specified min-max overrides
-    text_validation = None
+    text_validation = ""
     if field.get(TEXT_VALID_FIELD_NAME):
         text_validation = field[TEXT_VALID_FIELD_NAME].lower()
 

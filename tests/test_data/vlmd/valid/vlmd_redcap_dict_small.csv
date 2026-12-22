@@ -16,5 +16,6 @@ change_diet_1,changes,,slider,"How confident are you in your ability to change y
 change_diet_2,changes,,slider,"How confident are you in your ability to change your diet? Use default values with 3 labels.",Not Confident|Confident|Very Confident,,integer,,,,,,,,
 change_diet_3,changes,,slider,"How confident are you in your ability to change your diet? Use default values with 0 labels.",,,integer,,,,,,,,
 change_diet_4,changes,,slider,"How confident are you in your ability to change your diet? Use float values.",Not Confident|Confident|Very Confident,,number,1.2,12.5,,,,,,
+change_diet_5,changes,,slider,"How confident are you in your ability to change your diet? Use default values with 0 labels.",,,,,,,,,,,
 lbop,demographics,,radio,Have you ever had a low-back operation?,"1,""Yes, one operation""| 2,""Yes, more than one operation""| 3, No",,,,,,,,,,weekly_schedule
 discharge_summary_1,month_1_data,,dropdown,Discharge summary in patients binder?,"0, ""No, not in binder"" | 1, ""Yes, in binder"" ",,,,,,,,,,

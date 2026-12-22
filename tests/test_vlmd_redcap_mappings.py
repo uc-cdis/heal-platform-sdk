@@ -418,6 +418,16 @@ def test_map_checkbox_with_error(input_dict, expected_message):
         ),
         (
             {
+                "name": "default_range_0_labels_no_type",
+                "text_valid_slider_num": "",
+            },
+            {
+                "type": "integer",
+                "constraints": {"minimum": 0, "maximum": 100},
+            },
+        ),
+        (
+            {
                 "name": "default_range_2_labels",
                 "text_valid_slider_num": "integer",
                 "choice_calc_lbls": "Not Confident|Very Confident",
