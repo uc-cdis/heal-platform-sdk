@@ -377,7 +377,7 @@ def map_slider(field: dict) -> dict:
                 min_value = float(min_value_input)
             else:
                 message = f"Skipping non-numeric min value '{min_value_input}' for row '{field_name}'"
-                logger.error()
+                logger.error(message)
                 raise ValueError(message)
         max_value_input = field.get("text_valid_max")
         if max_value_input:

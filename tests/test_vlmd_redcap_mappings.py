@@ -527,12 +527,21 @@ def test_map_slider(input_dict, expected_output_dict):
         ),
         (
             {
-                "name": "invalid number",
+                "name": "invalid number in max value",
                 "text_valid_slider_num": "number",
                 "text_valid_min": "1.1",
                 "text_valid_max": "foo",
             },
-            "Skipping non-numeric max value 'foo' for row 'invalid number'",
+            "Skipping non-numeric max value 'foo' for row 'invalid number in max value'",
+        ),
+        (
+            {
+                "name": "invalid number in min value",
+                "text_valid_slider_num": "number",
+                "text_valid_min": "bar",
+                "text_valid_max": "3.5",
+            },
+            "Skipping non-numeric min value 'bar' for row 'invalid number in min value'",
         ),
     ],
 )
