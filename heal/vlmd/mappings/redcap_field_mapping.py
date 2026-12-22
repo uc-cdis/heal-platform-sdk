@@ -127,7 +127,7 @@ def map_text(field: dict) -> dict:
         min_value = field.get("text_valid_min")
         if min_value:
             if "comma_decimal" in text_validation:
-                min_value.replace(",", ".")
+                min_value = min_value.replace(",", ".")
             if re.match(NUMBER_PATTERN, min_value):
                 constraints_min = float(min_value)
             else:

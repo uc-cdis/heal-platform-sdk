@@ -157,6 +157,17 @@ def test_parse_field_properties(test_encodings_string, expected_dict):
             },
         ),
         (
+            {
+                "text_valid_slider_num": "number_comma_decimal",
+                "text_valid_min": "1,1",
+                "text_valid_max": "2,2",
+            },
+            {
+                "type": "number",
+                "constraints": {"pattern": None, "minimum": 1.1, "maximum": 2.2},
+            },
+        ),
+        (
             {"text_valid_slider_num": "phone"},
             {
                 "type": "string",
