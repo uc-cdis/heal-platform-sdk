@@ -447,7 +447,7 @@ def map_slider(field: dict) -> dict:
             middle = (float(vallist[0]) + float(vallist[2])) / 2
             vallist[1] = f"{middle}"
     elif len(lbllist) >= 3:
-        message = f"Found {len(lbllist)} label in slider. Expecting 2 or 3 labels."
+        message = f"Found {len(lbllist)} labels in slider. Expecting 2 or 3 labels."
         logger.warning(message)
 
     field_encodings = {vallist[i]: lbl for i, lbl in enumerate(lbllist)}
