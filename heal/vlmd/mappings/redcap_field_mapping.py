@@ -127,7 +127,7 @@ def map_text(field: dict) -> dict:
         min_value = field.get("text_valid_min")
         if min_value:
             if "comma_decimal" in text_validation:
-                min_value.replace(",", ".")
+                min_value = min_value.replace(",", ".")
             if re.match(NUMBER_PATTERN, min_value):
                 constraints_min = float(min_value)
             else:
@@ -365,7 +365,7 @@ def map_slider(field: dict) -> dict:
     max_value = None
 
     # Check for any specified min-max overrides
-    text_validation = None
+    text_validation = ""
     if field.get(TEXT_VALID_FIELD_NAME):
         text_validation = field[TEXT_VALID_FIELD_NAME].lower()
 
@@ -377,7 +377,7 @@ def map_slider(field: dict) -> dict:
                 min_value = float(min_value_input)
             else:
                 message = f"Skipping non-numeric min value '{min_value_input}' for row '{field_name}'"
-                logger.error()
+                logger.error(message)
                 raise ValueError(message)
         max_value_input = field.get("text_valid_max")
         if max_value_input:
@@ -447,7 +447,7 @@ def map_slider(field: dict) -> dict:
             middle = (float(vallist[0]) + float(vallist[2])) / 2
             vallist[1] = f"{middle}"
     elif len(lbllist) >= 3:
-        message = f"Found {len(lbllist)} label in slider. Expecting 2 or 3 labels."
+        message = f"Found {len(lbllist)} labels in slider. Expecting 2 or 3 labels."
         logger.warning(message)
 
     field_encodings = {vallist[i]: lbl for i, lbl in enumerate(lbllist)}

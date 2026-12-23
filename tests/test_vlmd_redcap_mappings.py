@@ -157,6 +157,17 @@ def test_parse_field_properties(test_encodings_string, expected_dict):
             },
         ),
         (
+            {
+                "text_valid_slider_num": "number_comma_decimal",
+                "text_valid_min": "1,1",
+                "text_valid_max": "2,2",
+            },
+            {
+                "type": "number",
+                "constraints": {"pattern": None, "minimum": 1.1, "maximum": 2.2},
+            },
+        ),
+        (
             {"text_valid_slider_num": "phone"},
             {
                 "type": "string",
@@ -407,6 +418,16 @@ def test_map_checkbox_with_error(input_dict, expected_message):
         ),
         (
             {
+                "name": "default_range_0_labels_no_type",
+                "text_valid_slider_num": "",
+            },
+            {
+                "type": "integer",
+                "constraints": {"minimum": 0, "maximum": 100},
+            },
+        ),
+        (
+            {
                 "name": "default_range_2_labels",
                 "text_valid_slider_num": "integer",
                 "choice_calc_lbls": "Not Confident|Very Confident",
@@ -506,12 +527,21 @@ def test_map_slider(input_dict, expected_output_dict):
         ),
         (
             {
-                "name": "invalid number",
+                "name": "invalid number in max value",
                 "text_valid_slider_num": "number",
                 "text_valid_min": "1.1",
                 "text_valid_max": "foo",
             },
-            "Skipping non-numeric max value 'foo' for row 'invalid number'",
+            "Skipping non-numeric max value 'foo' for row 'invalid number in max value'",
+        ),
+        (
+            {
+                "name": "invalid number in min value",
+                "text_valid_slider_num": "number",
+                "text_valid_min": "bar",
+                "text_valid_max": "3.5",
+            },
+            "Skipping non-numeric min value 'bar' for row 'invalid number in min value'",
         ),
     ],
 )
